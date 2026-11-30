@@ -11,13 +11,15 @@ public class Simulator {
     public Simulator(int activeItems) {
         this.activeItems = activeItems;
     }
+
     public void Simulate() {
+        String[] allItems = {"apple", "goose", "rose", "shark", "poster"};
+        Double[] allWeights = {9.0, 1.0, 1.0, 4.0, 1.0};
+        int maxItems = 3;
         while (true) {
-            String[] allItems = {"apple", "goose", "rose", "shark", "poster"};
             String[] items = makeItemSublist(allItems); 
-            Double[] allWeights = {999.0, 1.0, 1.0, 4.0, 1.0};
             Double[] weights = makeWeightSublist(allWeights);
-            Generator gen = new Generator(3 , 1, items, weights);
+            Generator gen = new Generator(maxItems , 1, items, weights);
             String[] order = gen.GenerateOrder();
             difCheck = new int[activeItems];
             orderSetsDifCheck(items, order);
@@ -34,11 +36,14 @@ public class Simulator {
             if(correctStreak > 2 && allItems.length > activeItems) {
                 correctStreak = 0;
                 activeItems++;
+                maxItems++;
             }
             // IO.println("Active Items: " + activeItems);
             // IO.println("Streak: " + correctStreak);  
         }
+        
     }
+
     private String[] makeItemSublist(String[] allItems) {
         String[] items = new String[activeItems];
         for (int i = 0; i < activeItems; i++) {
@@ -46,6 +51,7 @@ public class Simulator {
         }
         return items;
     }
+
     private Double[] makeWeightSublist(Double[] allWeights) {
         Double[] weights = new Double[activeItems];
         for (int i = 0; i < activeItems; i++) {
@@ -53,12 +59,14 @@ public class Simulator {
         }
         return weights;
     }
+
     private void orderSetsDifCheck(String[] items, String[] order) {
         for(int i = 0; i < order.length; i++) {
             int pos = Arrays.asList(items).indexOf(order[i]);
             difCheck[pos] += 1;
         }
     }
+
     private void userInput(String[] items, String[] order) {
         int UI = 1987;
         IO.println("------------------");
@@ -87,16 +95,19 @@ public class Simulator {
             }
         }
     }
+
     private void produceUserFeedbackAndAdjust(String[] items) {
         for(int i = 0; i < difCheck.length; i++) {
             if(difCheck[i] > 0) {
                 IO.println("it looks like you put " + (difCheck[i]) + " less " + items[i] + " than you should have.");
+                weights[i] += 1;
             }
             else if(difCheck[i] < 0) {
                 IO.println("it looks like you put " + (difCheck[i] * -1) + " extra " + items[i] + ".");
             }
         }
     }
+
     public Boolean checkUserInput() {
         for(int i = 0; i < difCheck.length; i++) {
             if (difCheck[i] != 0) {
@@ -105,15 +116,19 @@ public class Simulator {
         }
         return true;
     }
+
     public int getActiveItems() {
         return this.activeItems;
     }
+
     public void setActiveItems(int activeItems) {
         this.activeItems = activeItems;
     }
+
     public int[] getDifCheck() {
         return this.difCheck;
     }
+
     public void setDifCheck(int[] difCheck) {
         this.difCheck = difCheck;
     }
