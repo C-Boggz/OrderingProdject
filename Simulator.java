@@ -47,7 +47,6 @@ public Simulator(int activeItems) {
             difCheck[pos] += 1;
         }
   }
-  // WILL ONLY RETURN FALSE USERINPUT IS NOT YET COMPLETED
   public Boolean checkUserInput() {
         for(int i = 0; i < difCheck.length; i++) {
             if (difCheck[i] != 0) {
@@ -57,7 +56,32 @@ public Simulator(int activeItems) {
         return true;
     }
     private void userInput(String[] items, String[] order) {
-        //NEEDS TO BE DONE 
+        int UI = 1987;
+        IO.println("------------------");
+        IO.println("Please input the displayed order.");
+        IO.println("999 to fininsh");
+        IO.println("-1 to void an item from the next input (don't try this it doesn't work yet)");
+        IO.println("------------------");
+        // prints THE ORDERED ITEMS into terminal
+        for(int i = 0; i < order.length; i++) {
+            IO.println(order[i]);
+        } 
+        while(UI != 999) {
+            IO.println("------------------");
+            // prints the FULL LIST OF ITEMS that the user can input
+            for(int i = 0; i < activeItems; i++) {
+                IO.println((i+1) + " " + items[i]);
+            }
+            try {
+                UI = Integer.parseInt(IO.readln(":"));
+                difCheck[(UI-1)] -= 1;
+
+            } catch (NumberFormatException e) {
+                IO.println("Please only put in numbers; use 999 to confirm you are done");
+            } catch (ArrayIndexOutOfBoundsException e) {
+                IO.println("User Input Finished");
+            }
+        }
     }
     public int getActiveItems() {
         return this.activeItems;
