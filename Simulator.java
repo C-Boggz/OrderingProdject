@@ -56,7 +56,23 @@ public Simulator(int activeItems) {
         }
         return true;
     }
-  private void userInput(String[] items, String[] order) {
+    private void userInput(String[] items, String[] order) {
         //NEEDS TO BE DONE 
     }
+    public int getActiveItems() {
+        return this.activeItems;
+    }
+
+    public void setActiveItems(int activeItems) {
+        this.activeItems = activeItems;
+    }
+
+    public int[] getDifCheck() {
+        return this.difCheck;
+    }
+
+    public void setDifCheck(int[] difCheck) {
+        this.difCheck = difCheck;
+    }
 }
+
