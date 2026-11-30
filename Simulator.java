@@ -86,8 +86,17 @@ public class Simulator {
             }
             try {
                 UI = Integer.parseInt(IO.readln(":"));
+                if (UI == -1) {
+                    IO.println("------------------");
+                    IO.println("VOID MODE: NEXT ITEM ENTERED IS REMOVED");
+                    UI = Integer.parseInt(IO.readln(":"));
+                    difCheck[(UI-1)] += 1;
+                    IO.println("ITEM REMOVED");
+                    
+                }
+                else {
                 difCheck[(UI-1)] -= 1;
-
+                }  
             } catch (NumberFormatException e) {
                 IO.println("Please only put in numbers; use 999 to confirm you are done");
             } catch (ArrayIndexOutOfBoundsException e) {
