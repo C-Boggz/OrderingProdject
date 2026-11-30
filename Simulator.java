@@ -3,10 +3,16 @@ public class Simulator {
     private int activeItems;
     private int[] difCheck;
 
+public Simulator(int activeItems) {
+    this.activeItems = activeItems;
+}
+    
   public void Simulate() {
         while (true) {
-            String[] items = {"apple", "goose", "rose", "shark", "poster"};
-            Double[] weights = {999.0, 1.0, 1.0, 4.0, 1.0};
+            String[] allItems = {"apple", "goose", "rose", "shark", "poster"};
+            String[] items = makeItemSublist(allItems); 
+            Double[] allWeights = {999.0, 1.0, 1.0, 4.0, 1.0};
+            Double[] weights = makeWeightSublist(allWeights);
             Generator gen = new Generator(3 , 1, items, weights);
             String[] order = gen.GenerateOrder();
             difCheck = new int[activeItems];
@@ -19,6 +25,21 @@ public class Simulator {
                 IO.println("Something went wrong");
             }
         }
+    }
+    private String[] makeItemSublist(String[] allItems) {
+        String[] items = new String[activeItems];
+        for (int i = 0; i < activeItems; i++) {
+            items[i] = allItems[i];
+        }
+        return items;
+    }
+
+    private Double[] makeWeightSublist(Double[] allWeights) {
+        Double[] weights = new Double[activeItems];
+        for (int i = 0; i < activeItems; i++) {
+            weights[i] = allWeights[i];
+        }
+        return weights;
     }
   private void orderSetsDifCheck(String[] items, String[] order) {
         for(int i = 0; i < order.length; i++) {
