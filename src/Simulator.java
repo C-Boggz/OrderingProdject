@@ -16,9 +16,14 @@ public class Simulator {
         String[] allItems = {"apple", "goose", "rose", "shark", "poster"};
         Double[] allWeights = {9.0, 1.0, 1.0, 4.0, 1.0};
         int maxItems = 3;
-        while (true) {
-            String[] items = makeItemSublist(allItems); 
-            Double[] weights = makeWeightSublist(allWeights);
+        String[] items = makeItemSublist(allItems); 
+        Double[] weights = makeWeightSublist(allWeights);
+        boolean resetWeights = false;
+        while (true) { 
+            if (resetWeights) {
+                items = makeItemSublist(allItems); 
+                weights = makeWeightSublist(allWeights);
+            }
             Generator gen = new Generator(maxItems , 1, items, weights);
             String[] order = gen.GenerateOrder();
             difCheck = new int[activeItems];
@@ -30,13 +35,14 @@ public class Simulator {
             } 
             else {
                 IO.println("Something went wrong");
-                produceUserFeedbackAndAdjust(items);
+                weights = produceUserFeedbackAndAdjust(items, weights);
                 correctStreak = 0;
             }
             if(correctStreak > 2 && allItems.length > activeItems) {
                 correctStreak = 0;
                 activeItems++;
                 maxItems++;
+                resetWeights = true;
             }
             // IO.println("Active Items: " + activeItems);
             // IO.println("Streak: " + correctStreak);  
@@ -105,15 +111,19 @@ public class Simulator {
         }
     }
 
-    private void produceUserFeedbackAndAdjust(String[] items) {
+    private Double[] produceUserFeedbackAndAdjust(String[] items, Double[] weights) {
+        Double[] newWeights = weights;
         for(int i = 0; i < difCheck.length; i++) {
             if(difCheck[i] > 0) {
                 IO.println("it looks like you put " + (difCheck[i]) + " less " + items[i] + " than you should have.");
+                newWeights[i] += 1;
             }
             else if(difCheck[i] < 0) {
                 IO.println("it looks like you put " + (difCheck[i] * -1) + " extra " + items[i] + ".");
+                newWeights[i] += 1;
             }
         }
+        return newWeights;
     }
 
     public Boolean checkUserInput() {
