@@ -28,5 +28,5 @@ Roadmap:
 - have the program adjust based on what they get wrong - [x]
 - items can be removed from the user input - [x] (was not planned at all just an added bonus)
 
-URL GOES HERE 
+[URL TO VIDEO EXPLINATION ](https://youtu.be/5gF0t1V0cD0)
 
