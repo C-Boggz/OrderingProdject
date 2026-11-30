@@ -100,7 +100,6 @@ public class Simulator {
         for(int i = 0; i < difCheck.length; i++) {
             if(difCheck[i] > 0) {
                 IO.println("it looks like you put " + (difCheck[i]) + " less " + items[i] + " than you should have.");
-                weights[i] += 1;
             }
             else if(difCheck[i] < 0) {
                 IO.println("it looks like you put " + (difCheck[i] * -1) + " extra " + items[i] + ".");
